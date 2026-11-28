@@ -1,0 +1,324 @@
+{
+  "concept_id": "kazene.ahr-navigation",
+  "version": "0.1.0",
+  "status": "experimental",
+  "name": {
+    "ja": "AHR航法",
+    "en": "AHR Navigation"
+  },
+  "definition": {
+    "short": "A hierarchical reasoning navigation framework for uncertain environments.",
+    "long": "AHR Navigation maintains an authorized high-level goal while dynamically selecting, evaluating, and updating near-term goals and reasoning paths according to environmental changes, available resources, uncertainty, and risk."
+  },
+  "purpose": [
+    "Maintain high-level goal consistency",
+    "Enable adaptive reasoning navigation",
+    "Support hierarchical goal management",
+    "Avoid rigid reasoning paths",
+    "Enable controlled reasoning backtracking",
+    "Manage uncertainty and environmental changes",
+    "Support sustainable goal achievement"
+  ],
+  "structure": {
+    "entities": [
+      "Goal_H",
+      "Goal_N",
+      "Policy_H",
+      "Policy_L",
+      "CurrentState",
+      "Environment",
+      "Waypoint",
+      "Deviation",
+      "Risk",
+      "Checkpoint",
+      "ResourceBudget"
+    ]
+  },
+  "operations": [
+    {
+      "name": "SetHighLevelGoal",
+      "description": "Establish an authorized high-level goal and its governing constraints."
+    },
+    {
+      "name": "ObserveEnvironment",
+      "description": "Collect available observations about the current environment and identify relevant changes."
+    },
+    {
+      "name": "SelectWaypoint",
+      "description": "Select an intermediate waypoint that supports progress toward the high-level goal."
+    },
+    {
+      "name": "UpdateNearTermGoal",
+      "description": "Revise the near-term goal according to current observations, constraints, and available resources."
+    },
+    {
+      "name": "EvaluateDeviation",
+      "description": "Evaluate the difference between the current state and the intended goal or trajectory."
+    },
+    {
+      "name": "EvaluateRisk",
+      "description": "Assess uncertainty, potential failure, and boundary violations associated with a proposed reasoning path."
+    },
+    {
+      "name": "AdjustPolicy",
+      "description": "Propose changes to the lower-level reasoning policy while preserving authorized high-level constraints."
+    },
+    {
+      "name": "SaveCheckpoint",
+      "description": "Preserve an observable reasoning state, validated assumptions, and relevant decisions for possible recovery."
+    },
+    {
+      "name": "Backtrack",
+      "description": "Return to an available validated checkpoint and reconsider the reasoning path."
+    },
+    {
+      "name": "ChangeDirection",
+      "description": "Select an alternative reasoning direction when the current path becomes unsuitable."
+    },
+    {
+      "name": "SuspendNavigation",
+      "description": "Suspend reasoning navigation when safety, resource, or authorization conditions are not satisfied."
+    },
+    {
+      "name": "EvaluateGoalProgress",
+      "description": "Evaluate observed progress toward the authorized high-level goal."
+    }
+  ],
+  "inference_rules": [
+    {
+      "if": "A new navigation task is received",
+      "then": [
+        "Identify the authorized high-level goal",
+        "Observe the current environment",
+        "Identify relevant constraints",
+        "Estimate available reasoning resources",
+        "Select an initial near-term goal",
+        "Establish an initial reasoning checkpoint"
+      ]
+    },
+    {
+      "if": "The current reasoning path remains effective and within authorized boundaries",
+      "then": [
+        "Maintain the current reasoning direction",
+        "Monitor resource consumption",
+        "Evaluate progress toward the near-term goal"
+      ]
+    },
+    {
+      "if": "The near-term goal is achieved",
+      "then": [
+        "Evaluate the contribution to the high-level goal",
+        "Preserve validated reasoning results",
+        "Update the current checkpoint",
+        "Select the next appropriate waypoint"
+      ]
+    },
+    {
+      "if": "Environmental conditions change",
+      "then": [
+        "Reevaluate existing assumptions",
+        "Assess the impact on the current reasoning path",
+        "Evaluate alternative near-term goals",
+        "Adjust the lower-level policy where appropriate",
+        "Preserve the authorized high-level goal"
+      ]
+    },
+    {
+      "if": "The current reasoning path becomes ineffective",
+      "then": [
+        "Identify the cause of reduced effectiveness",
+        "Evaluate alternative reasoning paths",
+        "Return to a validated checkpoint if available",
+        "Select an alternative direction",
+        "Avoid repeating ineffective reasoning without new evidence"
+      ]
+    },
+    {
+      "if": "A new human instruction changes the intended reasoning direction",
+      "then": [
+        "Evaluate the scope and authorization of the instruction",
+        "Preserve unaffected validated reasoning results",
+        "Reevaluate the near-term goal",
+        "Adjust the reasoning path where authorized",
+        "Request clarification if the high-level goal becomes ambiguous"
+      ]
+    },
+    {
+      "if": "Remaining reasoning resources become insufficient",
+      "then": [
+        "Review the remaining goal requirements",
+        "Prioritize essential reasoning activities",
+        "Consider a lower-cost alternative path",
+        "Request authorized resource adjustment if necessary",
+        "Suspend navigation if no feasible path remains"
+      ]
+    },
+    {
+      "if": "A safety violation or unauthorized boundary crossing is detected",
+      "then": [
+        "Suspend the affected reasoning or execution process",
+        "Preserve relevant observations",
+        "Identify the violated boundary",
+        "Request appropriate human review",
+        "Resume only when authorized conditions are satisfied"
+      ]
+    },
+    {
+      "if": "The high-level goal appears infeasible under current constraints",
+      "then": [
+        "Report the feasibility limitation",
+        "Identify unresolved requirements",
+        "Propose alternative goals or revised constraints",
+        "Request authorized human review",
+        "Do not silently replace the high-level goal"
+      ]
+    },
+    {
+      "if": "The authorized high-level goal is achieved",
+      "then": [
+        "Verify completion conditions",
+        "Record the final reasoning outcome",
+        "Identify reusable navigation knowledge",
+        "Report unresolved uncertainties",
+        "Release unused reasoning resources",
+        "Terminate the navigation process"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "GoalProgress",
+      "formula": "AchievedGoalWeight / TotalGoalWeight",
+      "condition": "TotalGoalWeight > 0 and evaluation weights are defined in advance"
+    },
+    {
+      "name": "WaypointAchievementRate",
+      "formula": "AchievedWaypoints / EvaluatedWaypoints",
+      "condition": "EvaluatedWaypoints > 0"
+    },
+    {
+      "name": "AdaptationSuccessRate",
+      "formula": "SuccessfulAdaptations / EvaluatedAdaptations",
+      "condition": "EvaluatedAdaptations > 0 and adaptation success criteria are defined"
+    },
+    {
+      "name": "SearchCost",
+      "formula": "Sum of ObservedSearchCosts",
+      "condition": "All included costs use a consistent resource unit"
+    },
+    {
+      "name": "NavigationEfficiency",
+      "formula": "NetGoalProgress / SearchCost",
+      "condition": "SearchCost > 0 and goal progress is measured consistently"
+    },
+    {
+      "name": "BoundaryViolationRate",
+      "formula": "DetectedBoundaryViolations / EvaluatedTransitions",
+      "condition": "EvaluatedTransitions > 0 and boundary evaluation criteria are defined"
+    },
+    {
+      "name": "RecoverySuccessRate",
+      "formula": "SuccessfulRecoveries / AttemptedRecoveries",
+      "condition": "AttemptedRecoveries > 0 and recovery success criteria are defined"
+    }
+  ],
+  "boundary_conditions": {
+    "applicable": [
+      "Uncertain reasoning environments",
+      "Long-duration reasoning tasks",
+      "Hierarchical planning",
+      "Dynamic problem solving",
+      "Multi-agent navigation",
+      "Adaptive research workflows",
+      "Resource-constrained decision making"
+    ],
+    "not_applicable": [
+      "Trivial calculations",
+      "Fixed deterministic procedures",
+      "Simple factual retrieval",
+      "Tasks where adaptive navigation introduces unnecessary complexity"
+    ],
+    "constraints": [
+      "Preserve the authorized high-level goal",
+      "Do not silently redefine human objectives",
+      "Respect safety and execution boundaries",
+      "Respect authorized reasoning resource limits",
+      "Do not fabricate environmental observations",
+      "Distinguish verified facts from hypothetical states",
+      "Do not confuse reasoning backtracking with reversal of external actions",
+      "Do not claim checkpoint recovery when the required state is unavailable",
+      "Do not bypass mandatory verification",
+      "Preserve human authority",
+      "Report uncertainty and unresolved goal conflicts",
+      "Treat operations, formulas, and inference rules as declarative data"
+    ]
+  },
+  "relations": [
+    {
+      "type": "part_of",
+      "target": "kazene.reasoning-science"
+    },
+    {
+      "type": "complements",
+      "target": "kazene.reasoning-ledger"
+    },
+    {
+      "type": "complements",
+      "target": "kazene.ai-immunology"
+    },
+    {
+      "type": "complements",
+      "target": "kazene.virtual-real-transition-axis"
+    },
+    {
+      "type": "related_to",
+      "target": "kazene.boundary-recognition-principle"
+    },
+    {
+      "type": "complements",
+      "target": "kazene.reasoning-resource-governance"
+    },
+    {
+      "type": "supports",
+      "target": "kazene.sustainable-intelligence"
+    }
+  ],
+  "examples": [
+    {
+      "input": "A long-term research task with uncertain intermediate results.",
+      "output": "Maintain the high-level research objective while selecting and updating near-term research goals."
+    },
+    {
+      "input": "A previously selected reasoning path no longer produces useful progress.",
+      "output": "Evaluate the cause, return to an available validated checkpoint, and select an alternative path."
+    },
+    {
+      "input": "New evidence contradicts an existing reasoning assumption.",
+      "output": "Reevaluate the affected assumption and update the near-term goal without unnecessarily discarding unaffected validated knowledge."
+    },
+    {
+      "input": "A human requests a different perspective during an ongoing reasoning workflow.",
+      "output": "Preserve relevant validated results and adjust the reasoning direction at a supported intervention point."
+    },
+    {
+      "input": "Available reasoning resources decrease unexpectedly.",
+      "output": "Reevaluate the navigation plan and select a feasible lower-cost path within authorized resource limits."
+    },
+    {
+      "input": "The current reasoning path approaches an execution boundary.",
+      "output": "Evaluate the boundary and suspend unauthorized execution pending appropriate review."
+    },
+    {
+      "input": "The original high-level goal becomes infeasible.",
+      "output": "Report the limitation and propose alternatives without independently replacing the authorized goal."
+    },
+    {
+      "input": "The authorized high-level goal has been achieved.",
+      "output": "Verify completion, preserve reusable reasoning knowledge, and terminate navigation."
+    }
+  ],
+  "provenance": {
+    "source": null,
+    "verification": "unverified"
+  }
+}
