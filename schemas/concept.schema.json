@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Concept Protocol v0.1 - Concept Object",
+  "description": "A structured representation of reusable reasoning concepts for human and AI systems.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "concept_id",
+    "version",
+    "status",
+    "name",
+    "definition",
+    "purpose",
+    "structure",
+    "operations",
+    "inference_rules",
+    "metrics",
+    "boundary_conditions",
+    "relations",
+    "examples",
+    "provenance"
+  ],
+  "properties": {
+    "concept_id": {
+      "$ref": "#/$defs/concept_identifier"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "experimental",
+        "stable",
+        "deprecated"
+      ]
+    },
+    "name": {
+      "$ref": "#/$defs/concept_name"
+    },
+    "definition": {
+      "$ref": "#/$defs/concept_definition"
+    },
+    "purpose": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/non_empty_string"
+      }
+    },
+    "structure": {
+      "$ref": "#/$defs/concept_structure"
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/operation"
+      },
+      "uniqueItems": true
+    },
+    "inference_rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/inference_rule"
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/metric"
+      },
+      "uniqueItems": true
+    },
+    "boundary_conditions": {
+      "$ref": "#/$defs/boundary_conditions"
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation"
+      },
+      "uniqueItems": true
+    },
+    "examples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/example"
+      }
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    }
+  },
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "concept_identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "concept_name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ja",
+        "en"
+      ],
+      "properties": {
+        "ja": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "en": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "concept_definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "short",
+        "long"
+      ],
+      "properties": {
+        "short": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "long": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "concept_structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entities"
+      ],
+      "properties": {
+        "entities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "description": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "inference_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "if",
+        "then"
+      ],
+      "properties": {
+        "if": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "then": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        }
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "formula"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "formula": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "condition": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "boundary_conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applicable",
+        "not_applicable",
+        "constraints"
+      ],
+      "properties": {
+        "applicable": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        },
+        "not_applicable": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "part_of",
+            "supports",
+            "complements",
+            "extends",
+            "depends_on",
+            "derives_from",
+            "conflicts_with",
+            "related_to"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/concept_identifier"
+        }
+      }
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input",
+        "output"
+      ],
+      "properties": {
+        "input": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "output": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "verification"
+      ],
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/non_empty_string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification": {
+          "type": "string",
+          "enum": [
+            "unverified",
+            "self_reported",
+            "verified"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "source": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "verification": {
+            "const": "unverified"
+          }
+        }
+      }
+    }
+  }
+}
