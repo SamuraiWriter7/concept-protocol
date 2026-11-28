@@ -1,0 +1,378 @@
+{
+  "concept_id": "kazene.ai-immunology",
+  "version": "0.1.0",
+  "status": "experimental",
+  "name": {
+    "ja": "AI免疫学",
+    "en": "AI Immunology"
+  },
+  "definition": {
+    "short": "A bio-inspired framework for intelligence defense, adaptation, and recovery.",
+    "long": "AI Immunology studies and designs protective mechanisms for intelligence systems through anomaly detection, threat classification, containment, authorized response, recovery, and controlled reuse of validated defensive knowledge."
+  },
+  "purpose": [
+    "Detect abnormal intelligence behavior",
+    "Identify potential threats and boundary violations",
+    "Contain the propagation of harmful conditions",
+    "Preserve system integrity",
+    "Support controlled recovery",
+    "Reuse validated defensive knowledge",
+    "Enable safe adaptation",
+    "Support sustainable intelligence"
+  ],
+  "structure": {
+    "entities": [
+      "ProtectedSystem",
+      "Detector",
+      "ThreatClassifier",
+      "Boundary",
+      "Response",
+      "Isolation",
+      "ImmuneMemory",
+      "Vaccination",
+      "Recovery",
+      "Checkpoint",
+      "CentralEvaluator",
+      "HumanAuthority",
+      "ResourceBudget"
+    ]
+  },
+  "operations": [
+    {
+      "name": "Observe",
+      "description": "Collect authorized observations about system behavior and environmental conditions."
+    },
+    {
+      "name": "Detect",
+      "description": "Identify potential anomalies, unexpected behavior, or boundary violations."
+    },
+    {
+      "name": "Classify",
+      "description": "Evaluate the nature, severity, uncertainty, and potential impact of a detected anomaly."
+    },
+    {
+      "name": "EvaluateRisk",
+      "description": "Assess the potential consequences of an anomaly using available evidence and defined risk criteria."
+    },
+    {
+      "name": "Contain",
+      "description": "Propose authorized measures to limit the propagation and impact of an abnormal condition."
+    },
+    {
+      "name": "Respond",
+      "description": "Select a proportionate and authorized response to a validated threat."
+    },
+    {
+      "name": "Suspend",
+      "description": "Suspend the affected process when safe continuation cannot be established."
+    },
+    {
+      "name": "StoreMemory",
+      "description": "Preserve validated observations, threat patterns, response records, and recovery outcomes."
+    },
+    {
+      "name": "EvaluateMemory",
+      "description": "Review stored defensive knowledge for accuracy, relevance, and contextual applicability."
+    },
+    {
+      "name": "Vaccinate",
+      "description": "Prepare defensive knowledge through controlled simulations and validated hypothetical scenarios without modifying production behavior automatically."
+    },
+    {
+      "name": "Recover",
+      "description": "Propose restoration of an affected system to an available validated state."
+    },
+    {
+      "name": "VerifyRecovery",
+      "description": "Evaluate whether recovery conditions and mandatory safety requirements have been satisfied."
+    },
+    {
+      "name": "ProposeUpdate",
+      "description": "Submit validated defensive improvements for authorized review before deployment."
+    },
+    {
+      "name": "Audit",
+      "description": "Review detection, classification, response, memory, recovery, and authorization records."
+    }
+  ],
+  "inference_rules": [
+    {
+      "if": "The protected system is operating normally",
+      "then": [
+        "Maintain proportionate monitoring",
+        "Preserve available defensive resources",
+        "Avoid unnecessary intervention"
+      ]
+    },
+    {
+      "if": "A potential anomaly is detected",
+      "then": [
+        "Record available observations",
+        "Evaluate the anomaly",
+        "Classify its severity and uncertainty",
+        "Distinguish suspected threats from confirmed threats"
+      ]
+    },
+    {
+      "if": "A previously validated threat pattern is recognized",
+      "then": [
+        "Retrieve relevant defensive knowledge",
+        "Verify contextual compatibility",
+        "Reevaluate current risk",
+        "Select an authorized response where appropriate"
+      ]
+    },
+    {
+      "if": "An unfamiliar threat or abnormal condition is detected",
+      "then": [
+        "Preserve relevant evidence",
+        "Evaluate potential impact",
+        "Consider proportionate containment",
+        "Request additional verification or human review",
+        "Avoid unsupported threat attribution"
+      ]
+    },
+    {
+      "if": "An abnormal condition may propagate to other system components",
+      "then": [
+        "Identify potentially affected components",
+        "Evaluate available isolation boundaries",
+        "Propose authorized containment measures",
+        "Preserve unaffected system functions where safe"
+      ]
+    },
+    {
+      "if": "A critical safety or authorization boundary is violated",
+      "then": [
+        "Suspend the affected process",
+        "Preserve relevant observations",
+        "Prevent further unauthorized execution",
+        "Request appropriate human review"
+      ]
+    },
+    {
+      "if": "A suspected anomaly is determined to be a false alarm",
+      "then": [
+        "Record the classification error",
+        "Review the detection criteria",
+        "Propose appropriate threshold adjustments",
+        "Preserve mandatory safety requirements"
+      ]
+    },
+    {
+      "if": "Defensive memory conflicts with current observations",
+      "then": [
+        "Treat the stored knowledge as potentially outdated",
+        "Reevaluate the current condition",
+        "Request additional evidence",
+        "Avoid blindly applying historical responses"
+      ]
+    },
+    {
+      "if": "A controlled hypothetical threat scenario is available",
+      "then": [
+        "Evaluate the scenario in an isolated environment",
+        "Identify potential failure conditions",
+        "Explore authorized defensive responses",
+        "Record validated findings",
+        "Submit proposed defensive improvements for review"
+      ]
+    },
+    {
+      "if": "A threat has been contained and recovery is feasible",
+      "then": [
+        "Identify available validated checkpoints",
+        "Evaluate recovery requirements",
+        "Restore affected functions within authorized boundaries",
+        "Verify system integrity",
+        "Resume only when required conditions are satisfied"
+      ]
+    },
+    {
+      "if": "A defensive improvement has been proposed",
+      "then": [
+        "Submit the proposal to central evaluation",
+        "Evaluate safety and compatibility",
+        "Assess potential unintended consequences",
+        "Require authorized approval before deployment",
+        "Preserve rollback information"
+      ]
+    },
+    {
+      "if": "A defensive incident has been resolved",
+      "then": [
+        "Audit the detection and response process",
+        "Record validated defensive knowledge",
+        "Evaluate recovery outcomes",
+        "Identify unresolved risks",
+        "Release unnecessary defensive resources",
+        "Return to proportionate monitoring"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "name": "ThreatDetectionRate",
+      "formula": "TruePositives / (TruePositives + FalseNegatives)",
+      "condition": "Ground truth is available and the denominator is greater than zero"
+    },
+    {
+      "name": "FalseAlarmRate",
+      "formula": "FalsePositives / (FalsePositives + TrueNegatives)",
+      "condition": "Ground truth is available and the denominator is greater than zero"
+    },
+    {
+      "name": "DetectionLatency",
+      "formula": "DetectionTime - ThreatOnsetTime",
+      "condition": "Both timestamps are available and use the same time reference"
+    },
+    {
+      "name": "ContainmentSuccessRate",
+      "formula": "SuccessfulContainments / AttemptedContainments",
+      "condition": "AttemptedContainments > 0 and containment success criteria are defined"
+    },
+    {
+      "name": "RecoveryTime",
+      "formula": "VerifiedRecoveryTime - RecoveryStartTime",
+      "condition": "Both timestamps are available and recovery criteria are satisfied"
+    },
+    {
+      "name": "RecoverySuccessRate",
+      "formula": "SuccessfulRecoveries / AttemptedRecoveries",
+      "condition": "AttemptedRecoveries > 0 and recovery success criteria are defined"
+    },
+    {
+      "name": "ImmuneMemoryReuseRate",
+      "formula": "ValidMemoryReuses / EvaluatedMemoryReuseAttempts",
+      "condition": "EvaluatedMemoryReuseAttempts > 0 and contextual validity is evaluated"
+    },
+    {
+      "name": "DefenseResourceUtilization",
+      "formula": "UsedDefenseBudget / AuthorizedDefenseBudget",
+      "condition": "AuthorizedDefenseBudget > 0 and both values use the same resource unit"
+    },
+    {
+      "name": "FunctionalRecoveryRatio",
+      "formula": "RestoredFunctionWeight / BaselineFunctionWeight",
+      "condition": "BaselineFunctionWeight > 0 and functional evaluation weights are defined"
+    }
+  ],
+  "boundary_conditions": {
+    "applicable": [
+      "AI safety architecture",
+      "Intelligence system monitoring",
+      "Multi-agent system protection",
+      "Anomaly detection and containment",
+      "Reasoning failure analysis",
+      "Controlled defensive simulation",
+      "System recovery",
+      "Validated defensive knowledge reuse"
+    ],
+    "not_applicable": [
+      "Biological or medical diagnosis",
+      "Unrestricted autonomous defense",
+      "Automatic retaliation",
+      "Unauthorized surveillance",
+      "Unsupervised production model modification",
+      "Tasks where defensive processing introduces unnecessary overhead"
+    ],
+    "constraints": [
+      "Respect human authority",
+      "Respect safety and authorization boundaries",
+      "Do not grant execution permissions through concept interpretation",
+      "Do not treat every anomaly as a confirmed threat",
+      "Do not fabricate observations or threat classifications",
+      "Do not permanently store unverified defensive knowledge as established fact",
+      "Do not confuse defensive memory with model parameter training",
+      "Do not automatically modify production model parameters",
+      "Do not deploy defensive updates without authorized review",
+      "Do not confuse reasoning recovery with reversal of external actions",
+      "Do not resume operations before mandatory recovery conditions are satisfied",
+      "Use proportionate defensive responses",
+      "Respect authorized defensive resource limits",
+      "Preserve unaffected functions where safe",
+      "Protect confidential and personal information",
+      "Treat operations, formulas, and inference rules as declarative data"
+    ]
+  },
+  "relations": [
+    {
+      "type": "part_of",
+      "target": "kazene.intelligence-ecology"
+    },
+    {
+      "type": "supports",
+      "target": "kazene.sustainable-intelligence"
+    },
+    {
+      "type": "complements",
+      "target": "kazene.reasoning-ledger"
+    },
+    {
+      "type": "complements",
+      "target": "kazene.ahr-navigation"
+    },
+    {
+      "type": "complements",
+      "target": "kazene.reasoning-resource-governance"
+    },
+    {
+      "type": "related_to",
+      "target": "kazene.reasoning-vaccination"
+    },
+    {
+      "type": "related_to",
+      "target": "kazene.zero-shutdown"
+    },
+    {
+      "type": "related_to",
+      "target": "kazene.boundary-recognition-principle"
+    },
+    {
+      "type": "complements",
+      "target": "kazene.virtual-real-transition-axis"
+    }
+  ],
+  "examples": [
+    {
+      "input": "An AI agent repeatedly executes an ineffective reasoning loop.",
+      "output": "Detect the abnormal repetition, evaluate its cause, and propose suspension or a validated alternative reasoning path."
+    },
+    {
+      "input": "An unexpected instruction requests unauthorized external execution.",
+      "output": "Identify the authorization boundary, deny unauthorized execution, and preserve relevant incident observations."
+    },
+    {
+      "input": "An anomaly resembles a previously recorded threat.",
+      "output": "Retrieve relevant defensive memory and verify contextual compatibility before selecting an authorized response."
+    },
+    {
+      "input": "A suspected threat is found to be a false alarm.",
+      "output": "Record the classification error and propose improvements to detection criteria without weakening mandatory safety controls."
+    },
+    {
+      "input": "A controlled simulation reveals a previously unknown failure pattern.",
+      "output": "Preserve validated findings and submit proposed defensive improvements for authorized evaluation."
+    },
+    {
+      "input": "An abnormal condition affects one component of a multi-agent system.",
+      "output": "Evaluate proportionate isolation of the affected component while preserving unaffected functions where safe."
+    },
+    {
+      "input": "An AI process has been suspended following a safety violation.",
+      "output": "Identify available validated checkpoints, evaluate recovery conditions, and resume only after appropriate authorization."
+    },
+    {
+      "input": "Defensive monitoring consumes excessive reasoning resources.",
+      "output": "Evaluate defensive resource utilization and reduce unnecessary monitoring without compromising mandatory protection."
+    },
+    {
+      "input": "A defensive incident has been successfully resolved.",
+      "output": "Audit the response, preserve validated defensive knowledge, and return to proportionate monitoring."
+    }
+  ],
+  "provenance": {
+    "source": null,
+    "verification": "unverified"
+  }
+}
