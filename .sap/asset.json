@@ -1,0 +1,42 @@
+{
+  "schema": "sap/0.1",
+  "asset_id": "urn:sap:samuraiwriter7:concept-protocol",
+  "version": "0.1.0",
+  "title": "Concept Protocol",
+  "asset_type": "Protocol",
+  "description": "A lightweight, model-independent protocol for sharing, composing, and reusing structured reasoning concepts across humans and AI systems.",
+  "creator": {
+    "id": "SamuraiWriter7"
+  },
+  "created_at": "2026-11-27",
+  "relations": [
+    {
+      "type": "adopts",
+      "target": "urn:sap:samuraiwriter7:structural-asset-protocol",
+      "status": "declared"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "SamuraiWriter7",
+      "role": "conceptualizer"
+    },
+    {
+      "id": "SamuraiWriter7",
+      "role": "designer"
+    },
+    {
+      "id": "SamuraiWriter7",
+      "role": "specifier"
+    }
+  ],
+  "keywords": [
+    "Concept Protocol",
+    "Concept Engineering",
+    "Concept Objects",
+    "Reasoning",
+    "Semantic Compression",
+    "Knowledge Sharing",
+    "Interoperability"
+  ]
+}
